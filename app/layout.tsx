@@ -3,11 +3,13 @@ import type { Metadata } from "next"
 import { Analytics } from "@/components/analytics"
 import ClientLayout from "./client"
 import { Suspense } from "react"
+import { SITE_URL } from "@/lib/site"
 
 const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://kimhorp.github.io/portfolio"),
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: "/" },
   title: "Phoeurn Kimhor | Data Science Student",
   description:
     "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
@@ -32,6 +34,7 @@ export const metadata: Metadata = {
     title: "Phoeurn Kimhor | Data Science Student",
     description:
       "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+    url: "/",
     siteName: "Phoeurn Kimhor Portfolio",
     images: [
       {
@@ -56,6 +59,19 @@ export const metadata: Metadata = {
     generator: 'v0.dev'
 }
 
+const personJsonLd = {
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: "Phoeurn Kimhor",
+  jobTitle: "Data Science Student",
+  description: "Data science student specializing in machine learning, statistical modeling, and data analysis.",
+  url: SITE_URL,
+  sameAs: [
+    "https://github.com/kimhorP",
+    "https://www.linkedin.com/in/kimhor-phoeurn",
+  ],
+}
+
 export default function RootLayout({
   children,
 }: {
@@ -63,6 +79,10 @@ export default function RootLayout({
 }) {
   return (
     <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+      />
       <Suspense>
         <ClientLayout>{children}</ClientLayout>
       </Suspense>
