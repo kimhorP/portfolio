@@ -4,6 +4,7 @@ import { Button } from "@/components/ui/button"
 import { Github, Linkedin, Mail } from "lucide-react"
 import Link from "next/link"
 import MinecraftCharacter from "@/components/minecraft-character"
+import { motion } from "framer-motion"
 
 export default function Hero() {
   return (
@@ -39,6 +40,25 @@ export default function Hero() {
             </div>
           </div>
           <div className="relative mx-auto w-full max-w-[260px] md:max-w-none">
+            <motion.figure
+              initial={{ opacity: 0, y: -8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ delay: 0.6, duration: 0.5 }}
+              className="relative mx-auto mb-6 w-fit max-w-full rounded-lg border border-primary/40 bg-card px-4 py-2.5 text-center shadow-sm"
+            >
+              <p className="text-xs leading-relaxed sm:text-sm">
+                <span className="text-primary">&ldquo;</span>
+                Without data, you&apos;re just a person with an opinion.
+                <span className="text-primary">&rdquo;</span>
+              </p>
+              <figcaption className="mt-1 text-[10px] uppercase tracking-widest text-muted-foreground">
+                Thomas Redman
+              </figcaption>
+              <span
+                aria-hidden="true"
+                className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 border-b border-r border-primary/40 bg-card"
+              />
+            </motion.figure>
             <div className="relative aspect-square w-full">
               <MinecraftCharacter className="absolute inset-0 h-full w-full" />
             </div>

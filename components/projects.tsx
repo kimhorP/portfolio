@@ -2,6 +2,7 @@ import { Card, CardContent } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
 import { ExternalLink, Github } from "lucide-react"
 import Link from "next/link"
+import { withBase } from "@/lib/utils"
 
 export default function Projects() {
   const projects = [
@@ -11,7 +12,7 @@ export default function Projects() {
       tags: ["TypeScript", "Machine Learning", "Khmer OCR", "Full Stack"],
       codeLink: "https://github.com/kimhorP/lek-ai",
       liveLink: "https://lek-ai.phoeurnkimhor.workers.dev/",
-      cover: "/covers/lek-ai.png",
+      cover: withBase("/covers/lek-ai.png"),
     },
     {
       title: "BusWatch",
@@ -19,7 +20,7 @@ export default function Projects() {
       tags: ["Python", "Telegram Bot", "Automation", "Scraping"],
       codeLink: "https://github.com/kimhorP/buswatch",
       liveLink: "https://t.me/buswatch_bot",
-      cover: "/covers/buswatch.png",
+      cover: withBase("/covers/buswatch.png"),
     },
     {
       title: "Zepp Insights",
@@ -27,7 +28,7 @@ export default function Projects() {
       tags: ["Python", "AI Agent", "Health Analytics"],
       codeLink: "https://github.com/kimhorP/zepp-insights",
       liveLink: null,
-      cover: "/covers/zepp-insights.png",
+      cover: withBase("/covers/zepp-insights.png"),
     },
     {
       title: "Khmer Text Generation",
@@ -35,7 +36,7 @@ export default function Projects() {
       tags: ["TypeScript", "LLM", "NLP", "Full Stack"],
       codeLink: "https://github.com/kimhorP/khmer-textgen-web",
       liveLink: null,
-      cover: "/covers/khmer-textgen-web.png",
+      cover: withBase("/covers/khmer-textgen-web.png"),
     },
     {
       title: "ABA Telegram ETL",
@@ -43,7 +44,7 @@ export default function Projects() {
       tags: ["Python", "ETL", "PostgreSQL", "Telegram"],
       codeLink: "https://github.com/kimhorP/aba-telegram-etl",
       liveLink: null,
-      cover: "/covers/aba-telegram-etl.png",
+      cover: withBase("/covers/aba-telegram-etl.png"),
     },
     {
       title: "Khmer Text Summarization",
@@ -51,7 +52,7 @@ export default function Projects() {
       tags: ["Python", "PyTorch", "NLP", "Transformers"],
       codeLink: "https://github.com/kimhorP/khmer-text-summarization",
       liveLink: null,
-      cover: "/covers/khmer-text-summarization.png",
+      cover: withBase("/covers/khmer-text-summarization.png"),
     },
     {
       title: "Khmer Text Style Transfer",
@@ -59,7 +60,7 @@ export default function Projects() {
       tags: ["Python", "LSTM", "Seq2Seq", "NLP"],
       codeLink: "https://github.com/kimhorP/khmer-text-style-transfer",
       liveLink: null,
-      cover: "/covers/khmer-text-style-transfer.png",
+      cover: withBase("/covers/khmer-text-style-transfer.png"),
     },
     {
       title: "ETL Superstore",
@@ -67,7 +68,7 @@ export default function Projects() {
       tags: ["Pentaho", "Power BI", "ETL", "PostgreSQL"],
       codeLink: "https://github.com/kimhorP/etl-superstore",
       liveLink: null,
-      cover: "/covers/etl-superstore.png",
+      cover: withBase("/covers/etl-superstore.png"),
     },
     {
       title: "Cambodia Inflation Forecasting",
@@ -75,7 +76,7 @@ export default function Projects() {
       tags: ["Python", "ARIMA", "Time Series", "Statistics"],
       codeLink: "https://github.com/kimhorP/cambodia-inflation-rate-forecasting",
       liveLink: null,
-      cover: "/covers/cambodia-inflation-rate-forecasting.png",
+      cover: withBase("/covers/cambodia-inflation-rate-forecasting.png"),
     },
   ]
 

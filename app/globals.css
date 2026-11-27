@@ -51,28 +51,6 @@
   }
 }
 
-.custom-cursor,
-.custom-cursor * {
-  cursor: none !important;
-}
-
-.custom-cursor-ring {
-  width: 36px;
-  height: 36px;
-  transition:
-    width 0.25s ease,
-    height 0.25s ease,
-    background-color 0.25s ease,
-    border-color 0.25s ease;
-}
-
-.custom-cursor-ring.is-hot {
-  width: 56px;
-  height: 56px;
-  background-color: hsl(var(--primary) / 0.12);
-  border-color: hsl(var(--primary));
-}
-
 @layer base {
   * {
     @apply border-border;

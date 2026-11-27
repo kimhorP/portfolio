@@ -1,9 +1,10 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@/components/analytics"
-import CustomCursor from "@/components/custom-cursor"
 import ClientLayout from "./client"
 import { Suspense } from "react"
+
+const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://kimhorp.github.io/portfolio"),
@@ -22,8 +23,8 @@ export const metadata: Metadata = {
   authors: [{ name: "Phoeurn Kimhor" }],
   creator: "Phoeurn Kimhor",
   icons: {
-    icon: [{ url: "/favicon.png", type: "image/png" }],
-    apple: [{ url: "/apple-touch-icon.png" }],
+    icon: [{ url: `${base}/favicon.png`, type: "image/png" }],
+    apple: [{ url: `${base}/apple-touch-icon.png` }],
   },
   openGraph: {
     type: "website",
@@ -65,7 +66,6 @@ export default function RootLayout({
       <Suspense>
         <ClientLayout>{children}</ClientLayout>
       </Suspense>
-      <CustomCursor />
       <Analytics />
     </>
   )

@@ -1,4 +1,5 @@
 import { Card, CardContent } from "@/components/ui/card"
+import { withBase } from "@/lib/utils"
 
 export default function Education() {
   return (
@@ -17,7 +18,7 @@ export default function Education() {
               <CardContent className="p-0">
                 <div className="bg-primary/10 p-6 flex items-center gap-4">
                   <div className="bg-primary/20 p-4 rounded-full">
-                    <img src="/itc-logo.png" alt="Institute of Technology of Cambodia" width={64} height={64} className="h-16 w-16 object-contain" />
+                    <img src={withBase("/itc-logo.png")} alt="Institute of Technology of Cambodia" width={64} height={64} className="h-16 w-16 object-contain" />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold">Engineering Degree in Data Science</h3>

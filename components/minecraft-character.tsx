@@ -10,6 +10,8 @@ import { cn } from "@/lib/utils"
 type DragState = {
   targetY: number
   targetX: number
+  dragging: boolean
+  resumeAt: number
 }
 
 type LookState = {
@@ -84,8 +86,15 @@ function BlockCharacter({
   const head = useRef<Group>(null)
   const leftArm = useRef<Group>(null)
 
-  useFrame((state) => {
+  useFrame((state, delta) => {
     const t = state.clock.elapsedTime
+    const d = drag.current
+
+    if (d.dragging) {
+      d.resumeAt = t + 1.2
+    } else if (t >= d.resumeAt) {
+      d.targetY += delta * 0.35
+    }
 
     if (character.current) {
       character.current.rotation.y +=
@@ -101,11 +110,11 @@ function BlockCharacter({
         (look.current.y * 0.2 - head.current.rotation.x) * 0.1
     }
 
-    if (leftArm.current) leftArm.current.rotation.x = Math.sin(t * 2.2) * 0.05
+    if (leftArm.current) leftArm.current.rotation.x = Math.sin(t * 2.4) * 0.16
   })
 
   return (
-    <Float speed={1.4} rotationIntensity={0.08} floatIntensity={0.22}>
+    <Float speed={1.8} rotationIntensity={0.12} floatIntensity={0.35}>
       <group ref={character} position={[0, -0.25, 0]}>
         {/* Head (pivots at its center so it can look around) */}
         <group ref={head} position={[0, 1.65, 0]}>
@@ -114,7 +123,7 @@ function BlockCharacter({
           <Box args={[0.9, 0.12, 0.06]} color={HAIR} position={[0, 0.38, 0.45]} />
           <Box args={[0.3, 0.16, 0.06]} color={HAIR} position={[-0.3, 0.3, 0.45]} />
           <Box args={[0.3, 0.16, 0.06]} color={HAIR} position={[0.3, 0.3, 0.45]} />
-          <Box args={[0.12, 0.3, 0.06]} color={HAIR} position={[0.4, 0.1, 0.42]} />
+          <Box args={[0.1, 0.3, 0.08]} color={HAIR} position={[0.42, 0.1, 0.44]} />
 
           <Box args={[0.98, 0.3, 0.98]} color={CAP} position={[0, 0.6, 0]} />
           <Box args={[0.74, 0.09, 0.03]} color={GREEN} position={[0, 0.47, 0.5]} />
@@ -122,7 +131,7 @@ function BlockCharacter({
           <Box args={[0.06, 0.06, 0.03]} color="#0d0f12" position={[0, 0.47, 0.52]} />
           <Box args={[0.06, 0.06, 0.03]} color="#0d0f12" position={[0.22, 0.47, 0.52]} />
           <Box args={[0.98, 0.09, 0.03]} color={GREEN} position={[0, 0.54, -0.5]} />
-          <Box args={[0.14, 0.14, 0.14]} color={SKIN} position={[-0.12, 0.85, 0.12]} />
+          <Box args={[0.14, 0.14, 0.14]} color={SKIN} position={[-0.12, 0.81, 0.12]} />
 
           <Box args={[0.24, 0.05, 0.05]} color="#2a1a10" position={[-0.2, 0.26, 0.46]} />
           <Box args={[0.24, 0.05, 0.05]} color="#2a1a10" position={[0.2, 0.26, 0.46]} />
@@ -136,8 +145,8 @@ function BlockCharacter({
 
           <Box args={[0.46, 0.15, 0.03]} color="#1a0f0c" position={[0, -0.15, 0.46]} />
           <Box args={[0.4, 0.09, 0.04]} color="#ffffff" position={[0, -0.15, 0.48]} />
-          <Box args={[0.08, 0.08, 0.04]} color="#1a0f0c" position={[-0.25, -0.1, 0.46]} rotation={[0, 0, 0.7]} />
-          <Box args={[0.08, 0.08, 0.04]} color="#1a0f0c" position={[0.25, -0.1, 0.46]} rotation={[0, 0, -0.7]} />
+          <Box args={[0.08, 0.08, 0.04]} color="#1a0f0c" position={[-0.25, -0.1, 0.47]} rotation={[0, 0, 0.7]} />
+          <Box args={[0.08, 0.08, 0.04]} color="#1a0f0c" position={[0.25, -0.1, 0.47]} rotation={[0, 0, -0.7]} />
         </group>
 
         {/* Neck + hoodie */}
@@ -185,8 +194,12 @@ function BlockCharacter({
 }
 
 export default function MinecraftCharacter({ className = "" }: { className?: string }) {
-  const drag = useRef<DragState>({ targetY: 0, targetX: 0 })
-  const dragging = useRef(false)
+  const drag = useRef<DragState>({
+    targetY: 0,
+    targetX: 0,
+    dragging: false,
+    resumeAt: 0,
+  })
   const last = useRef({ x: 0, y: 0 })
   const look = useRef<LookState>({ x: 0, y: 0 })
 
@@ -202,13 +215,13 @@ export default function MinecraftCharacter({ className = "" }: { className?: str
   }, [])
 
   const onPointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
-    dragging.current = true
+    drag.current.dragging = true
     last.current = { x: e.clientX, y: e.clientY }
     e.currentTarget.setPointerCapture(e.pointerId)
   }
 
   const onPointerMove = (e: React.PointerEvent<HTMLDivElement>) => {
-    if (!dragging.current) return
+    if (!drag.current.dragging) return
     const dx = e.clientX - last.current.x
     const dy = e.clientY - last.current.y
     last.current = { x: e.clientX, y: e.clientY }
@@ -220,7 +233,7 @@ export default function MinecraftCharacter({ className = "" }: { className?: str
   }
 
   const endDrag = () => {
-    dragging.current = false
+    drag.current.dragging = false
   }
 
   return (
@@ -229,7 +242,7 @@ export default function MinecraftCharacter({ className = "" }: { className?: str
         "relative touch-pan-y cursor-grab select-none active:cursor-grabbing",
         className,
       )}
-      aria-label="A floating block-style 3D character. Drag to rotate."
+      aria-label="A block-style 3D character that slowly turns on its own. Drag to rotate."
       role="img"
       onPointerDown={onPointerDown}
       onPointerMove={onPointerMove}
