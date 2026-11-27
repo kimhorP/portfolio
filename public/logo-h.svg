@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Letter H logo">
+  <g transform="translate(4.5 0) skewX(-8)" fill="#FFFFFF">
+    <rect x="14" y="10" width="11" height="44" rx="5.5"/>
+    <rect x="39" y="10" width="11" height="44" rx="5.5"/>
+    <rect x="23" y="26.5" width="18" height="11" rx="5.5"/>
+  </g>
+</svg>

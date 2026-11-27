@@ -1,31 +1,75 @@
 import type React from "react"
 import type { Metadata } from "next"
-import { Geist_Mono } from "next/font/google"
-import { Analytics } from "@vercel/analytics/next"
-import "./globals.css"
-
-const geistMono = Geist_Mono({ subsets: ["latin"] })
+import { Analytics } from "@/components/analytics"
+import CustomCursor from "@/components/custom-cursor"
+import ClientLayout from "./client"
+import { Suspense } from "react"
 
 export const metadata: Metadata = {
-  title: "Kimhor's Portfolio",
+  metadataBase: new URL("https://kimhorp.github.io/portfolio"),
+  title: "Phoeurn Kimhor | Data Science Student",
   description:
-    "Portfolio of Kimhor, a data science student passionate about machine learning, statistical modeling, and transforming data into actionable insights through clean, impactful projects.",
+    "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+  keywords: [
+    "Phoeurn Kimhor",
+    "Data Science",
+    "Machine Learning",
+    "Python",
+    "Statistical Modeling",
+    "NLP",
+    "Data Analysis",
+  ],
+  authors: [{ name: "Phoeurn Kimhor" }],
+  creator: "Phoeurn Kimhor",
   icons: {
-    icon: "/kimhor-logo.png",
+    icon: [{ url: "/favicon.png", type: "image/png" }],
+    apple: [{ url: "/apple-touch-icon.png" }],
   },
-};
+  openGraph: {
+    type: "website",
+    locale: "en_US",
+    title: "Phoeurn Kimhor | Data Science Student",
+    description:
+      "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+    siteName: "Phoeurn Kimhor Portfolio",
+    images: [
+      {
+        url: "/og-cover.png",
+        width: 1200,
+        height: 630,
+        alt: "Phoeurn Kimhor",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: "Phoeurn Kimhor | Data Science Student",
+    description:
+      "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+    images: ["/og-cover.png"],
+  },
+  robots: {
+    index: true,
+    follow: true,
+  },
+    generator: 'v0.dev'
+}
 
 export default function RootLayout({
   children,
-}: Readonly<{
+}: {
   children: React.ReactNode
-}>) {
+}) {
   return (
-    <html lang="en">
-      <body className={`${geistMono.className} antialiased`}>
-        {children}
-        <Analytics />
-      </body>
-    </html>
+    <>
+      <Suspense>
+        <ClientLayout>{children}</ClientLayout>
+      </Suspense>
+      <CustomCursor />
+      <Analytics />
+    </>
   )
 }
+
+
+import './globals.css'
