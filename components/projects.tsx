@@ -7,6 +7,15 @@ import { withBase } from "@/lib/utils"
 export default function Projects() {
   const projects = [
     {
+      title: "BurnScan",
+      description:
+        "Cambodia fire activity explorer with MODIS and VIIRS hotspot maps, activity dashboards, calendars, and CSV exports.",
+      tags: ["React", "Leaflet", "Data Visualization"],
+      codeLink: "https://github.com/BurnScan/BurnScan",
+      liveLink: "https://burnscan.vercel.app/",
+      cover: withBase("/covers/burnscan.png"),
+    },
+    {
       title: "Lek AI",
       description: "Khmer handwritten digit recognition app deployed on Cloudflare Workers.",
       tags: ["TypeScript", "Machine Learning", "Khmer OCR", "Full Stack"],

@@ -21,9 +21,10 @@ export default function Experience() {
       period: "Feb 2026 - Nov 2026",
       location: "Phnom Penh, Cambodia",
       achievements: [
-        "Prepared monthly financial performance reporting, consolidating figures across branches and business lines",
-        "Tracked budget versus actual results and highlighted variances for management review",
-        "Standardized reporting templates and streamlined recurring figure consolidation",
+        "Automated recurring financial reporting workflows with VBA, including deposit and Bakong transaction reporting, cutting processing time by up to 75%",
+        "Developed an interactive Power BI dashboard to replace existing PowerPoint- and Excel-based financial reports",
+        "Prepared management dashboards and monthly performance reporting, consolidating figures across branches and business lines",
+        "Standardized reporting templates and tracked budget versus actual results for management review",
       ],
     },
     {

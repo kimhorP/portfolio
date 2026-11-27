@@ -9,6 +9,7 @@ import Header from "@/components/header"
 import Footer from "@/components/footer"
 import AnimatedBackground from "@/components/animated-background"
 import NoScriptStyles from "@/components/noscript-styles"
+import { personJsonLd } from "@/lib/site"
 
 const fontSans = FontSans({
   subsets: ["latin"],
@@ -24,6 +25,10 @@ export default function ClientLayout({
     <html lang="en" suppressHydrationWarning>
       <head>
         <NoScriptStyles />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }}
+        />
         <style jsx global>{`
           :root {
             --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, "Roboto Mono", Menlo, Monaco, "Liberation Mono", "DejaVu Sans Mono", "Courier New", monospace, "Apple Color Emoji", "Segoe UI Emoji", "Segoe UI Symbol";

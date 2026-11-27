@@ -45,7 +45,7 @@ export default function About() {
               </p>
             </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-8">
               {[
                 {
                   title: "Languages",
@@ -58,6 +58,10 @@ export default function About() {
                 {
                   title: "Volunteering",
                   description: "Tech for Kids Academy, technical support and media setup",
+                },
+                {
+                  title: "Hackathon",
+                  description: "Participant, NASA Space Apps Challenge Phnom Penh (first local edition)",
                 },
               ].map((item, index) => (
                 <div key={index} className="animate-in">
