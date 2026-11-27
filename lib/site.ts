@@ -3,9 +3,9 @@ export const personJsonLd = {
   "@context": "https://schema.org",
   "@type": "Person",
   name: "Phoeurn Kimhor",
-  jobTitle: "Data Science Student",
+  jobTitle: "Data Scientist & AI Engineer",
   description:
-    "Data science student specializing in machine learning, statistical modeling, and data analysis.",
+    "Data scientist specializing in machine learning, statistical modeling, and data analysis.",
   url: SITE_URL,
   sameAs: [
     "https://github.com/kimhorP",

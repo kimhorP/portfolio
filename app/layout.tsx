@@ -10,9 +10,9 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   alternates: { canonical: "/" },
-  title: "Phoeurn Kimhor | Data Science Student",
+  title: "Phoeurn Kimhor | Data Scientist & AI Engineer",
   description:
-    "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+    "Portfolio of Phoeurn Kimhor, a data scientist specializing in machine learning, statistical modeling, and turning data into actionable insights.",
   keywords: [
     "Phoeurn Kimhor",
     "Data Science",
@@ -31,9 +31,9 @@ export const metadata: Metadata = {
   openGraph: {
     type: "website",
     locale: "en_US",
-    title: "Phoeurn Kimhor | Data Science Student",
+    title: "Phoeurn Kimhor | Data Scientist & AI Engineer",
     description:
-      "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+      "Portfolio of Phoeurn Kimhor, a data scientist specializing in machine learning, statistical modeling, and turning data into actionable insights.",
     url: "/",
     siteName: "Phoeurn Kimhor Portfolio",
     images: [
@@ -47,9 +47,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: "Phoeurn Kimhor | Data Science Student",
+    title: "Phoeurn Kimhor | Data Scientist & AI Engineer",
     description:
-      "Portfolio of Phoeurn Kimhor, a data science student specializing in machine learning, statistical modeling, and turning data into actionable insights.",
+      "Portfolio of Phoeurn Kimhor, a data scientist specializing in machine learning, statistical modeling, and turning data into actionable insights.",
     images: ["/og-cover.png"],
   },
   robots: {
